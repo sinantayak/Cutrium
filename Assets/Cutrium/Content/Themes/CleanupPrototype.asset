@@ -32,7 +32,7 @@ MonoBehaviour:
   _useThreatBehaviorTrailColors: 1
   _hunterThreatTrailColor: {r: 1, g: 0.16, b: 0.22, a: 0.86}
   _pulseThreatTrailColor: {r: 0.12, g: 0.9, b: 0.28, a: 0.86}
-  _barrierBodySprite: {fileID: 21300000, guid: 845fb07dcdf1f17478145971418bd684, type: 3}
+  _barrierBodySprite: {fileID: 21300000, guid: c5b1de99f266740409bf3188fd62ed9d, type: 3}
   _barrierCapSprite: {fileID: 21300000, guid: 9bd38f5d3d448ea468d823f79635d0f3, type: 3}
   _barrierPreviewSprite: {fileID: 21300000, guid: 845fb07dcdf1f17478145971418bd684, type: 3}
   _barrierPreviewColor: {r: 0.38, g: 0.15, b: 0.055, a: 0.9}

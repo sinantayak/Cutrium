@@ -114,6 +114,12 @@ namespace Cutrium.Presentation.Theme
 
             _threatPresenter?.ApplyTheme(Current.Threat);
             _barrierPresenter?.ApplyTheme(Current.Barrier);
+            if (_barrierPresenter != null && _capturePresenter != null)
+            {
+                _capturePresenter.SetCompletedBarrierLogicalThickness(
+                    _barrierPresenter.VisualLogicalThickness);
+            }
+
             _capturePresenter?.ApplyTheme(Current.Capture);
             _feedbackPresenter?.SetBaseFrameColor(Current.FrameColor);
             ApplyCount++;

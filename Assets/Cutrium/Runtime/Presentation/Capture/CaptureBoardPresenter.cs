@@ -31,7 +31,7 @@ namespace Cutrium.Presentation.Capture
         private RectTransform _completedBarrierRoot;
 
         [SerializeField]
-        private float _completedBarrierLogicalThickness = 0.22f;
+        private float _completedBarrierLogicalThickness = 0.13f;
 
         [SerializeField]
         [Min(0f)]
@@ -108,6 +108,24 @@ namespace Cutrium.Presentation.Capture
             _completedBarrierLogicalThickness =
                 completedBarrierLogicalThickness;
             SetCompletedBarriersVisible(true);
+        }
+
+        // Keeps the completed (locked) wall the same visual thickness as
+        // the still-growing barrier. The two were previously independent
+        // serialized fields (0.13 growing vs. 0.22 completed) that drifted
+        // apart and made a barrier visibly change size the instant it
+        // locked; ThemePresenter now calls this every ApplyNow() with
+        // BarrierPresenter.VisualLogicalThickness as the single source of
+        // truth. Gameplay collision/capture geometry is untouched -- this
+        // is presentation-only.
+        public void SetCompletedBarrierLogicalThickness(float value)
+        {
+            if (!IsFinite(value) || value <= 0f)
+            {
+                throw new ArgumentOutOfRangeException(nameof(value));
+            }
+
+            _completedBarrierLogicalThickness = value;
         }
 
         public void SetCompletedBarriersVisible(bool visible)
@@ -275,9 +293,15 @@ namespace Cutrium.Presentation.Capture
                 ? _themeStyle.CompletedBarrierSprite
                 : null;
             image.material = null;
-            image.color = _hasThemeStyle
-                ? _themeStyle.CompletedBarrierColor
-                : CompletedBarrierColor;
+            // See BarrierPresenter.RenderBarrier: the completed-barrier
+            // tint was tuned for the old flat placeholder body art and
+            // washes out barrier_body.png's own baked color, so the
+            // authored sprite renders at its natural color instead.
+            image.color = image.sprite != null
+                ? Color.white
+                : _hasThemeStyle
+                    ? _themeStyle.CompletedBarrierColor
+                    : CompletedBarrierColor;
             image.type = Image.Type.Simple;
             image.preserveAspect = false;
             image.raycastTarget = false;

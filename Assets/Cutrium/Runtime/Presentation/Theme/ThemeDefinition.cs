@@ -123,6 +123,14 @@ namespace Cutrium.Presentation.Theme
         /// shape (ADR-026). Null means "use the generated default".
         public Sprite BowlInteriorMaskSprite => _bowlInteriorMaskSprite;
 
+        /// Narrow setter for the barrier's replaceable body sprite -- lets
+        /// setup utilities swap just this one sprite without touching the
+        /// theme's colors or any other field via the wide ConfigureForSetup.
+        public void ConfigureBarrierBodySpriteForSetup(Sprite bodySprite)
+        {
+            _barrierBodySprite = bodySprite;
+        }
+
         public void ConfigureSandBowlForSetup(
             Sprite sandTexture,
             Sprite bowlOutlineSprite,

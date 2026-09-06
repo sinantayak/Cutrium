@@ -64,6 +64,36 @@ namespace Cutrium.Presentation.Localization
         private static readonly Regex CompletionBreaksPattern = new Regex(
             @"Breaks (\d+)",
             RegexOptions.CultureInvariant);
+        private static readonly Regex ShopOwnedCountPattern = new Regex(
+            @"^OWNED  x([\d,]+)$",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex ShopPurchasedQuantityPattern =
+            new Regex(
+                @"^PURCHASED  \+([\d,]+)$",
+                RegexOptions.CultureInvariant);
+        private static readonly Regex ShopDiscountBadgePattern = new Regex(
+            @"^-(\d+)%\nOFF$",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex CompletionSummaryHeaderPattern =
+            new Regex(
+                @"^LEVEL (\d+)\nCOMPLETE$",
+                RegexOptions.CultureInvariant);
+        private static readonly Regex NearMissBonusPattern = new Regex(
+            @"^NEAR MISS(?: x(\d+))?$",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex PerfectCutBonusPattern = new Regex(
+            @"^PERFECT CUT(?: x(\d+))?$",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex NoLifeLostBonusPattern = new Regex(
+            @"^NO LIFE LOST(?: x(\d+))?$",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex NoPowerUpUsedBonusPattern = new Regex(
+            @"^NO POWER-UP USED(?: x(\d+))?$",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex RewardTotalPattern = new Regex(
+            @"^<color=#551A07>TOTAL:</color>\n" +
+            @"<color=#FFFFFF>([\d,]+) COINS</color>$",
+            RegexOptions.CultureInvariant);
 
         [SerializeField] private LocalizationTable _table;
         [SerializeField] private SupportedLanguage _defaultLanguage =
@@ -224,7 +254,62 @@ namespace Cutrium.Presentation.Localization
 
         private static string LocalizeDynamicTurkish(string source)
         {
-            Match match = PlayLevelPattern.Match(source);
+            Match match = CompletionSummaryHeaderPattern.Match(source);
+            if (match.Success)
+            {
+                return $"SEVİYE {match.Groups[1].Value}\nTAMAMLANDI";
+            }
+
+            match = NearMissBonusPattern.Match(source);
+            if (match.Success)
+            {
+                return FormatBonusSuffix("KIL PAYI", match);
+            }
+
+            match = PerfectCutBonusPattern.Match(source);
+            if (match.Success)
+            {
+                return FormatBonusSuffix("MÜKEMMEL KESİM", match);
+            }
+
+            match = NoLifeLostBonusPattern.Match(source);
+            if (match.Success)
+            {
+                return FormatBonusSuffix("CAN KAYBI YOK", match);
+            }
+
+            match = NoPowerUpUsedBonusPattern.Match(source);
+            if (match.Success)
+            {
+                return FormatBonusSuffix("GÜÇ KULLANILMADI", match);
+            }
+
+            match = RewardTotalPattern.Match(source);
+            if (match.Success)
+            {
+                return "<color=#551A07>TOPLAM:</color>\n" +
+                    $"<color=#FFFFFF>{match.Groups[1].Value} ALTIN</color>";
+            }
+
+            match = ShopOwnedCountPattern.Match(source);
+            if (match.Success)
+            {
+                return $"SAHİP  x{match.Groups[1].Value}";
+            }
+
+            match = ShopPurchasedQuantityPattern.Match(source);
+            if (match.Success)
+            {
+                return $"SATIN ALINDI  +{match.Groups[1].Value}";
+            }
+
+            match = ShopDiscountBadgePattern.Match(source);
+            if (match.Success)
+            {
+                return $"-{match.Groups[1].Value}%\nİNDİRİM";
+            }
+
+            match = PlayLevelPattern.Match(source);
             if (match.Success)
             {
                 return $"SEVİYE {match.Groups[1].Value} OYNA";
@@ -305,6 +390,16 @@ namespace Cutrium.Presentation.Localization
             }
 
             return source;
+        }
+
+        private static string FormatBonusSuffix(
+            string localizedLabel,
+            Match match)
+        {
+            Group countGroup = match.Groups[1];
+            return countGroup.Success
+                ? $"{localizedLabel} x{countGroup.Value}"
+                : localizedLabel;
         }
     }
 }

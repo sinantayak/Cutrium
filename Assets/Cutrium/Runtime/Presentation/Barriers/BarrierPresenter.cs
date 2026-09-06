@@ -330,8 +330,18 @@ namespace Cutrium.Presentation.Barriers
             Color stateColor = barrier.Lifecycle == BarrierLifecycle.Locked
                 ? _hasThemeStyle ? _themeStyle.LockedColor : LockedColor
                 : _hasThemeStyle ? _themeStyle.GrowingColor : GrowingColor;
-            _negativeImage.color = stateColor;
-            _positiveImage.color = stateColor;
+            // The growing/locked tint was tuned for the old flat placeholder
+            // body art, where a full-strength multiply was how the barrier
+            // got any color at all. barrier_body.png already bakes in its
+            // own color, so multiplying it by the theme's very dark
+            // GrowingColor crushed it to near-black while growing; render
+            // the authored sprite at its own natural color instead and
+            // reserve the state tint for the flat fallback (no sprite).
+            Color bodyColor = _negativeImage.sprite != null
+                ? Color.white
+                : stateColor;
+            _negativeImage.color = bodyColor;
+            _positiveImage.color = bodyColor;
             if (_negativeCap != null && _positiveCap != null)
             {
                 _negativeCap.color = stateColor;

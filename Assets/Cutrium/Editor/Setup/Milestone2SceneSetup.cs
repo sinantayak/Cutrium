@@ -317,12 +317,24 @@ namespace Cutrium.Editor.Setup
                 "CaptureBoardPresenter");
             CaptureBoardPresenter boardPresenter =
                 GetOrAddComponent<CaptureBoardPresenter>(boardPresenterObject);
+            // Match the growing barrier's own thickness (BarrierPresenter is
+            // built earlier, in ConfigurePhase2B) instead of an independent
+            // literal -- a separately hand-tuned completed-wall thickness
+            // previously drifted from the growing value and made a barrier
+            // visibly change size the instant it locked. ThemePresenter
+            // re-syncs this same value every ApplyNow() at runtime, so this
+            // is only the initial/rebuild-time value.
+            BarrierPresenter barrierPresenter = gameplayRoot
+                .GetComponentInChildren<BarrierPresenter>(true);
             boardPresenter.Configure(
                 controller,
                 boardFrame,
                 capturedRoot,
                 completedRoot,
-                0.22f);
+                barrierPresenter != null
+                        && barrierPresenter.VisualLogicalThickness > 0f
+                    ? barrierPresenter.VisualLogicalThickness
+                    : 0.13f);
 
             RectTransform topHud = (RectTransform)RequireChild(
                 safeArea,

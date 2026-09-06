@@ -2122,7 +2122,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -5469,7 +5469,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -8699,7 +8699,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 845fb07dcdf1f17478145971418bd684, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c5b1de99f266740409bf3188fd62ed9d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11636,7 +11636,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -23937,7 +23937,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 845fb07dcdf1f17478145971418bd684, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c5b1de99f266740409bf3188fd62ed9d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -24920,7 +24920,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -30343,7 +30343,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -40341,7 +40341,7 @@ MonoBehaviour:
   _boardFrame: {fileID: 1442061641}
   _capturedRegionRoot: {fileID: 1570952714}
   _completedBarrierRoot: {fileID: 1801740463}
-  _completedBarrierLogicalThickness: 0.22
+  _completedBarrierLogicalThickness: 0.13
   _captureRevealDuration: 0.18
 --- !u!1 &1508824302
 GameObject:
@@ -44728,7 +44728,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -50357,7 +50357,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -54011,7 +54011,7 @@ Material:
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
     - _ScaleRatioB: 0.6770833
-    - _ScaleRatioC: 0.6770833
+    - _ScaleRatioC: 0.4513889
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -58562,143 +58562,143 @@ MonoBehaviour:
     _tmpText: {fileID: 1703337809}
     _source: PLAY LEVEL 1
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1402294480}
     _source: REMOVE ADS
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 647213829}
     _source: FOR 24 HOURS
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 337856805}
     _source: $25.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1796463645}
     _source: BUNDLES
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1425214474}
     _source: 1500
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1893725852}
     _source: x2
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1916084332}
     _source: x2
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1352114966}
     _source: x1
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1541516373}
     _source: $7.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1585941980}
     _source: $4.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1679227294}
     _source: '-35%
 
       OFF'
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 857695257}
     _source: 4000
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 176472427}
     _source: x5
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1039116175}
     _source: x5
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 392653106}
     _source: x3
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 363988751}
     _source: $9.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1925656243}
     _source: '-0%
 
       OFF'
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 346800557}
     _source: GOLD
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 2118133165}
     _source: 100
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1232458902}
     _source: GET
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 959521344}
     _source: 200
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1001342254}
     _source: $2.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 825195658}
     _source: 500
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 2127790579}
     _source: $3.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 101109547}
     _source: 1000
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 2098641714}
     _source: $5.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 145892386}
     _source: 2000
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 909512753}
     _source: $9.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 971016856}
     _source: 5000
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 782174826}
     _source: $14.99
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1413605989}
     _source: SKILLS
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 429691293}
     _source: 1x
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1781093446}
     _source: OWNED  x0
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 224505420}
     _source: 200
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1962535739}
     _source: 1x
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 924355371}
     _source: OWNED  x0
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1360102709}
     _source: 250
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1414639938}
     _source: 1x
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 144852717}
     _source: OWNED  x0
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 858709416}
     _source: 250
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 662701242}
     _source: 
   - _legacyText: {fileID: 0}
     _tmpText: {fileID: 1575948831}
     _source: PLAY
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1616317805}
     _source: x0
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1149478006}
     _source: x0
   - _legacyText: {fileID: 0}
-    _tmpText: {fileID: 0}
+    _tmpText: {fileID: 1760738036}
     _source: x0
   - _legacyText: {fileID: 0}
     _tmpText: {fileID: 65470541}

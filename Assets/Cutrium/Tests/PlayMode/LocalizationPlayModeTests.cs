@@ -32,6 +32,40 @@ namespace Cutrium.PlayModeTests
             Assert.That(
                 rig.Service.Localize("9 CUTS"),
                 Is.EqualTo("9 KESİM"));
+            Assert.That(
+                rig.Service.Localize("OWNED  x3"),
+                Is.EqualTo("SAHİP  x3"));
+            Assert.That(
+                rig.Service.Localize("PURCHASED  +5"),
+                Is.EqualTo("SATIN ALINDI  +5"));
+            Assert.That(
+                rig.Service.Localize("-20%\nOFF"),
+                Is.EqualTo("-20%\nİNDİRİM"));
+            Assert.That(
+                rig.Service.Localize("LEVEL 4\nCOMPLETE"),
+                Is.EqualTo("SEVİYE 4\nTAMAMLANDI"));
+            Assert.That(
+                rig.Service.Localize("NEAR MISS"),
+                Is.EqualTo("KIL PAYI"));
+            Assert.That(
+                rig.Service.Localize("NEAR MISS x3"),
+                Is.EqualTo("KIL PAYI x3"));
+            Assert.That(
+                rig.Service.Localize("PERFECT CUT"),
+                Is.EqualTo("MÜKEMMEL KESİM"));
+            Assert.That(
+                rig.Service.Localize("NO LIFE LOST"),
+                Is.EqualTo("CAN KAYBI YOK"));
+            Assert.That(
+                rig.Service.Localize("NO POWER-UP USED"),
+                Is.EqualTo("GÜÇ KULLANILMADI"));
+            Assert.That(
+                rig.Service.Localize(
+                    "<color=#551A07>TOTAL:</color>\n" +
+                    "<color=#FFFFFF>1,250 COINS</color>"),
+                Is.EqualTo(
+                    "<color=#551A07>TOPLAM:</color>\n" +
+                    "<color=#FFFFFF>1,250 ALTIN</color>"));
 
             string rich =
                 "<color=#FFAA00>LEVEL 4 COMPLETE</color>\n" +

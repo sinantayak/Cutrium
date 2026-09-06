@@ -23,6 +23,28 @@ MonoBehaviour:
     _turkish: YAKINDA
   - _english: PLAY
     _turkish: OYNA
+  - _english: GOLD
+    _turkish: ALTIN
+  - _english: BUNDLES
+    _turkish: PAKETLER
+  - _english: SKILLS
+    _turkish: "G\xDC\xC7LER"
+  - _english: REMOVE ADS
+    _turkish: REKLAMLARI KALDIR
+  - _english: FOR 24 HOURS
+    _turkish: 24 SAAT BOYUNCA
+  - _english: GET
+    _turkish: AL
+  - _english: NOT ENOUGH COINS
+    _turkish: "YETERS\u0130Z ALTIN"
+  - _english: INVENTORY FULL
+    _turkish: ENVANTER DOLU
+  - _english: PURCHASE FAILED
+    _turkish: "SATIN ALMA BA\u015EARISIZ"
+  - _english: FREEZE PULSE
+    _turkish: DONDURMA DALGASI
+  - _english: INSTANT BARRIER
+    _turkish: "ANINDA BAR\u0130YER"
   - _english: English
     _turkish: "T\xFCrk\xE7e"
   - _english: Home
