@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Cutrium.Gameplay.Barriers;
 using Cutrium.Gameplay.Feedback;
@@ -8,6 +9,7 @@ using Cutrium.Presentation.Capture;
 using Cutrium.Presentation.Feedback;
 using Cutrium.Presentation.HUD;
 using Cutrium.Unity.Bootstrap;
+using Cutrium.Unity.Feedback;
 using Cutrium.Unity.Layout;
 using Cutrium.Unity.Simulation;
 using NUnit.Framework;
@@ -181,12 +183,40 @@ namespace Cutrium.PlayModeTests
         }
 
         [Test]
-        public void AudioPlaybackAndNoOpHaptics_AreAlwaysSafe()
+        public void AudioPlaybackAndConfiguredHaptics_AreAlwaysSafe()
         {
+            var recorder = new RecordingHapticFeedback();
+            _haptics.SetService(recorder);
+
             Assert.DoesNotThrow(() => _audio.PlayUi());
             int before = _haptics.HandledCueCount;
-            Assert.DoesNotThrow(() => _haptics.PlayUi());
+            Assert.DoesNotThrow(() => _controller.NotifyUiFeedback());
             Assert.That(_haptics.HandledCueCount, Is.EqualTo(before + 1));
+            Assert.That(recorder.Cues,
+                Is.EqualTo(new[] { HapticFeedbackCue.Ui }));
+        }
+
+        [Test]
+        public void BarrierLock_ReachesConfiguredHapticService()
+        {
+            var recorder = new RecordingHapticFeedback();
+            _haptics.SetService(recorder);
+
+            BarrierStartResult start = _controller.SubmitBarrierIntent(
+                new BarrierIntent(
+                    new LogicalPoint(5f, 4f),
+                    BarrierOrientation.Horizontal));
+            Assert.That(start.Accepted, Is.True);
+            for (int tick = 0;
+                 tick < 240 && _controller.Session.ActiveBarrier.HasValue;
+                 tick++)
+            {
+                _controller.AdvanceSimulation(
+                    FirstPlayableController.SimulationStep);
+            }
+
+            Assert.That(recorder.Cues,
+                Does.Contain(HapticFeedbackCue.BarrierLock));
         }
 
         [Test]
@@ -389,6 +419,13 @@ namespace Cutrium.PlayModeTests
                 Is.LessThan(_hud.CompleteOverlay.transform.GetSiblingIndex()));
             Assert.That(_feedback.CueCanvasGroup.blocksRaycasts, Is.False);
             Assert.That(_hud.CompletionCanvasGroup.blocksRaycasts, Is.False);
+        }
+
+        private sealed class RecordingHapticFeedback : IHapticFeedback
+        {
+            public List<HapticFeedbackCue> Cues { get; } = new();
+
+            public void Play(HapticFeedbackCue cue) => Cues.Add(cue);
         }
     }
 }

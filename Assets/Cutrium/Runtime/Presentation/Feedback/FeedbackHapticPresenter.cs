@@ -27,7 +27,7 @@ namespace Cutrium.Presentation.Feedback
         {
             Unsubscribe();
             _controller = controller;
-            _service = _fallback;
+            EnsureService();
             if (isActiveAndEnabled && Application.isPlaying)
             {
                 Subscribe();
@@ -48,7 +48,7 @@ namespace Cutrium.Presentation.Feedback
 
         private void OnEnable()
         {
-            _service ??= _fallback;
+            EnsureService();
             if (Application.isPlaying)
             {
                 Subscribe();
@@ -112,6 +112,11 @@ namespace Cutrium.Presentation.Feedback
 
             (_service ?? _fallback).Play(cue);
             HandledCueCount++;
+        }
+
+        private void EnsureService()
+        {
+            _service ??= new MobileHapticFeedback();
         }
     }
 }

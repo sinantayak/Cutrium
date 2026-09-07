@@ -2410,3 +2410,38 @@ gameplay HUD continues to show total currently usable charges. As with Coins,
 true cross-process transactional safety between the Coin and inventory local
 writes is not guaranteed; the purchase coordinator's in-process atomicity and
 defensive refund are the accepted mitigation.
+
+## ADR-056 — Native Mobile Haptics Complete the Existing Feedback Boundary
+
+**Status:** Accepted.
+
+**Context:**
+ADR-008 intentionally shipped only `IHapticFeedback`, event hooks, and a no-op
+service while the core loop was being evaluated. Settings later persisted and
+applied a Haptic toggle to `FeedbackHapticPresenter`, but the presenter still
+had no physical device service. The toggle therefore changed UI and gating
+state without producing tactile feedback on Android or iOS.
+
+**Decision:**
+Add a dependency-free `MobileHapticFeedback` behind the existing interface.
+Android uses system predefined click/tick effects on API 29+, short one-shot
+duration/amplitude profiles on API 26-28, and Unity's `Handheld.Vibrate` on the
+project's minimum API 25. iOS routes one native function to UIKit selection,
+impact, and notification generators. Editor and unsupported platforms stay
+no-op, while a native bridge exception disables that service instance after
+one warning.
+
+`FeedbackHapticPresenter` lazily creates the mobile service only when no
+alternate service has been injected. `SettingsPanelPresenter` remains the sole
+preference owner and gates calls before the service, so no scene reference,
+singleton, package, or gameplay dependency is added. This decision supersedes
+ADR-008's temporary restriction against a concrete native implementation; its
+interface and graceful-fallback requirements remain in force.
+
+**Consequences:**
+Existing UI, barrier-lock, barrier-break, large-capture, near-miss, and
+level-complete events now produce differentiated tactile output in device
+builds when Haptic is enabled. Android motor output still varies by hardware,
+and both platforms require physical-device validation; Editor tests verify
+delivery and suppression through an injected recording service rather than
+claiming to validate a motor.

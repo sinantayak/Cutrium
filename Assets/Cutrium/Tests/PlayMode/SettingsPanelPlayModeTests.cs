@@ -4,6 +4,7 @@ using Cutrium.Presentation.Feedback;
 using Cutrium.Presentation.Frontend;
 using Cutrium.Presentation.Localization;
 using Cutrium.Presentation.Settings;
+using Cutrium.Unity.Feedback;
 using Cutrium.Unity.Simulation;
 using NUnit.Framework;
 using TMPro;
@@ -197,8 +198,11 @@ namespace Cutrium.PlayModeTests
             Assert.That(rig.Haptics.HapticsEnabled, Is.False);
             Assert.That(rig.HapticState.text, Is.EqualTo("OFF"));
             int cueCount = rig.Haptics.HandledCueCount;
+            int serviceCallCount = rig.HapticService.CallCount;
             rig.Haptics.PlayUi();
             Assert.That(rig.Haptics.HandledCueCount, Is.EqualTo(cueCount));
+            Assert.That(rig.HapticService.CallCount,
+                Is.EqualTo(serviceCallCount));
 
             rig.SoundButton.onClick.Invoke();
             rig.MusicButton.onClick.Invoke();
@@ -206,6 +210,10 @@ namespace Cutrium.PlayModeTests
             Assert.That(rig.Audio.EffectsEnabled, Is.True);
             Assert.That(rig.MusicSource.mute, Is.False);
             Assert.That(rig.Haptics.HapticsEnabled, Is.True);
+            Assert.That(rig.HapticService.LastCue,
+                Is.EqualTo(HapticFeedbackCue.Ui));
+            Assert.That(rig.HapticService.CallCount,
+                Is.GreaterThan(serviceCallCount));
             Assert.That(rig.SoundState.text, Is.EqualTo("ON"));
             Assert.That(rig.MusicState.text, Is.EqualTo("ON"));
             Assert.That(rig.HapticState.text, Is.EqualTo("ON"));
@@ -309,6 +317,8 @@ namespace Cutrium.PlayModeTests
                 Haptics = CreateChild("Haptics")
                     .AddComponent<FeedbackHapticPresenter>();
                 Haptics.Configure(Controller);
+                HapticService = new RecordingHapticFeedback();
+                Haptics.SetService(HapticService);
                 MusicSource = CreateChild("Music")
                     .AddComponent<AudioSource>();
                 MusicSource.loop = true;
@@ -408,6 +418,7 @@ namespace Cutrium.PlayModeTests
             public FirstPlayableController Controller { get; }
             public FeedbackAudioPresenter Audio { get; }
             public FeedbackHapticPresenter Haptics { get; }
+            public RecordingHapticFeedback HapticService { get; }
             public AudioSource MusicSource { get; }
             public FrontEndPresenter FrontEnd { get; }
             public SettingsPanelPresenter Presenter { get; }
@@ -456,6 +467,18 @@ namespace Cutrium.PlayModeTests
                 Button button = gameObject.AddComponent<Button>();
                 button.targetGraphic = image;
                 return button;
+            }
+
+            public sealed class RecordingHapticFeedback : IHapticFeedback
+            {
+                public int CallCount { get; private set; }
+                public HapticFeedbackCue LastCue { get; private set; }
+
+                public void Play(HapticFeedbackCue cue)
+                {
+                    CallCount++;
+                    LastCue = cue;
+                }
             }
 
             private Image CreateImage(string name) =>
