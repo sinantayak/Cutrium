@@ -2445,3 +2445,37 @@ builds when Haptic is enabled. Android motor output still varies by hardware,
 and both platforms require physical-device validation; Editor tests verify
 delivery and suppression through an injected recording service rather than
 claiming to validate a motor.
+
+## ADR-057 — Mobile Rendering Requests the Highest Supported Refresh Rate
+
+**Status:** Accepted.
+
+**Context:**
+The project did not assign `Application.targetFrameRate`. Unity therefore used
+the mobile default of 30 FPS even though Android optimized frame pacing was
+already enabled. Mobile platforms ignore the Quality Settings VSync count, so
+the Medium quality tier's VSync setting could not remove that cap. The active
+camera also has post-processing and antialiasing disabled, and the URP asset is
+at 1x render scale and 1x MSAA; no second fixed frame limiter was found.
+
+**Decision:**
+At scene composition, inspect `Screen.resolutions` and set
+`Application.targetFrameRate` to its highest valid refresh rate on Android and
+iOS, never lower than the currently active `Screen.currentResolution` rate.
+Keep `OnDemandRendering.renderFrameInterval` at one and reapply the policy when
+the app returns from focus or pause. If the platform exposes no valid supported
+mode, use the active rate and finally a 60 FPS fallback. Android's already
+enabled optimized frame pacing can then request the best matching display mode.
+
+Do not call `Screen.SetResolution` or force a display mode: mobile operating
+systems remain responsible for the active native rate and resolution. Keep the
+policy at the Unity composition boundary so gameplay simulation remains
+independent of device presentation capabilities.
+
+**Consequences:**
+Android and iOS builds no longer inherit Unity's 30 FPS mobile default and can
+render at 60, 90, 120, 144, or another active native rate exposed by the
+device. The requested target is not a guarantee: GPU/CPU load, OS policy,
+battery state, and thermal throttling can still lower measured FPS. Refresh
+mode enumeration allocates only at startup and application resume, not during
+the frame loop.

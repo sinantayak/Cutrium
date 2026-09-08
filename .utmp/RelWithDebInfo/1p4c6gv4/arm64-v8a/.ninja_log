@@ -1,0 +1,23 @@
+# ninja log v5
+1	2845	8104445026028865	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	69023360b4879e3e
+88	674	8104445004220063	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	b7011727d6c3db9a
+675	1386	8104445008859997	S:/Tayacknity/Cutrium/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1p4c6gv4/obj/arm64-v8a/libswappywrapper.so	7a074f861d8a4f33
+43	2224	8104445019440972	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	cba79701cd1445fe
+71	2768	8104445025202682	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	a47a422adb1a1eb3
+16	2364	8104445021100875	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	f00698556734171f
+9	2437	8104445021798561	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	70e61de7fc3bb96
+61	2424	8104445021389910	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	c1ac087c91eec36e
+34	2453	8104445021918136	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	2df1f37a8fa51336
+23	2741	8104445024968101	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	dcab3d05c6540c7b
+2845	2912	8104445026731660	S:/Tayacknity/Cutrium/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1p4c6gv4/obj/arm64-v8a/libgame.so	7e83b4f752fe3728
+62	604	8105678899224716	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	b7011727d6c3db9a
+605	899	8105678901968151	S:/Tayacknity/Cutrium/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1p4c6gv4/obj/arm64-v8a/libswappywrapper.so	7a074f861d8a4f33
+37	5612	8105678949239987	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	cba79701cd1445fe
+17	5628	8105678949425339	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	2df1f37a8fa51336
+24	5655	8105678949691490	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	f00698556734171f
+50	5657	8105678949696547	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	c1ac087c91eec36e
+5	5702	8105678950188458	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	70e61de7fc3bb96
+43	5880	8105678951925040	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	dcab3d05c6540c7b
+56	5902	8105678952187258	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	a47a422adb1a1eb3
+31	5940	8105678952539818	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	69023360b4879e3e
+5940	6010	8105678953269095	S:/Tayacknity/Cutrium/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1p4c6gv4/obj/arm64-v8a/libgame.so	7e83b4f752fe3728

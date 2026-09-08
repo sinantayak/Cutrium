@@ -78,6 +78,8 @@ namespace Cutrium.Unity.Bootstrap
 
         private void Awake()
         {
+            ApplyMobileFrameRatePolicy();
+
             if (_boardCamera == null
                 || _canvas == null
                 || _safeAreaFitter == null
@@ -92,6 +94,27 @@ namespace Cutrium.Unity.Bootstrap
                     "SceneCompositionRoot has one or more missing serialized Milestone 1B references.",
                     this);
             }
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (hasFocus)
+            {
+                ApplyMobileFrameRatePolicy();
+            }
+        }
+
+        private void OnApplicationPause(bool isPaused)
+        {
+            if (!isPaused)
+            {
+                ApplyMobileFrameRatePolicy();
+            }
+        }
+
+        private void ApplyMobileFrameRatePolicy()
+        {
+            MobileFrameRatePolicy.ApplyHighestSupportedRefreshRate();
         }
     }
 }
